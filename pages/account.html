@@ -1,0 +1,56 @@
+<!DOCTYPE html> 
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Akun Saya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <img src="{{ url_for('static', filename='images/folder.png') }}" alt="Logo" 
+        style="height: 40px; margin-right: 10px;">
+        <div class="nav-brand">👩‍💻 Biodata Akun</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" style="text-align:center;">
+        <!-- Foto Profil -->
+        <img src="{{ url_for('static', filename='images/Picture1.jpg') }}" 
+             alt="Foto Profil" 
+             style="width:120px;height:120px;border-radius:50%;border:3px solid #7c8c5b;object-fit:cover;">
+
+        <!-- Nama -->
+        <h2 style="margin:10px 0 20px 0;">{{ user.nama }}</h2>
+
+        <!-- Detail Info -->
+        <div class="table-wrapper" style="max-width:500px;margin:0 auto;">
+            <table class="file-table">
+                <tbody>
+                    <tr>
+                        <th>Email</th>
+                        <td>{{ user.email }}</td>
+                    </tr>
+                    <tr>
+                        <th>No HP</th>
+                        <td>{{ user.no_hp }}</td>
+                    </tr>
+                    <tr>
+                        <th>Bergabung</th>
+                        <td>{{ user.bergabung }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tombol -->
+        <div style="margin-top:10px;">
+            <a href="{{ url_for('edit_account') }}" class="btn">✏️ Edit Profil</a>
+            <a href="{{ url_for('index') }}" class="btn back">⬅️ Kembali ke Home</a>
+        </div>
+    </div>
+</body>
+</html>

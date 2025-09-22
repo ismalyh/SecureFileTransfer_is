@@ -1,0 +1,345 @@
+/* 🌿 STYLE.CSS FINAL (Earth Tone / Coffee Latte Aesthetic) */
+
+/* Base styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fdf6ec; /* cream background */
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    width: 80%;
+    max-width: 900px;
+    margin: 60px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+
+/* Ubah warna input saat focus */
+.form-control:focus {
+    border-color: #7F5539;  /* coklat soft */
+    box-shadow: 0 0 0 0.2rem rgba(127, 85, 57, 0.25); /* efek glow tipis */
+    outline: none; /* biar rapi */
+}
+
+/* Judul */
+h1, h2 {
+    color: #6b4f3b; /* coklat earthy */
+    margin-bottom: 20px;
+}
+
+/* Input form */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 2px solid #c5a880; /* latte */
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #fffdf9;
+}
+
+/* Button umum */
+button, .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    color: #fff;
+    background-color: #c5a880; /* coffee latte */
+    text-decoration: none;
+    display: inline-block;
+}
+button:hover, .btn:hover {
+    background-color: #a47551; /* lebih gelap */
+}
+
+/* Variasi button */
+button.download, .btn.download { background: #a3b18a; } /* olive green pastel */
+button.download:hover, .btn.download:hover { background: #7e9970; }
+
+button.delete, .btn.danger { background: #d97a6b; } /* coral earthy */
+button.delete:hover, .btn.danger:hover { background: #b55f51; }
+
+button.back, .back {
+    margin-top: 20px;
+    background: #8d7b68; /* coklat smoky */
+}
+button.back:hover, .back:hover { background: #6e5f52; }
+
+button.upload-btn {
+    background: #a3b18a; /* hijau olive */
+}
+button.upload-btn:hover {
+    background: #7e9970;
+}
+
+/* File Table Style */
+.table-wrapper {
+    margin-top: 25px;
+    overflow-x: auto;
+}
+
+table.file-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.file-table thead {
+    background: #c5a880; /* coffee latte */
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.file-table th, .file-table td {
+    padding: 14px 12px;
+    text-align: center;
+    border: 1px solid #f1f1f1;
+    vertical-align: middle;
+}
+
+.file-table tbody tr {
+    background: #fff;
+    transition: background 0.25s ease;
+}
+
+.file-table tbody tr:nth-child(even) {
+    background: #faf4ec; /* beige selang-seling */
+}
+
+.file-table tbody tr:hover {
+    background: #f1e4d3; /* cream latte hover */
+}
+
+.file-table td.aksi {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.empty {
+    color: #888;
+    font-style: italic;
+}
+
+/* Navbar */
+.navbar {
+    background: #c5a880; /* coffee latte */
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.navbar .nav-brand {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+.navbar .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.navbar .nav-links a:hover { color: #fdf6ec; }
+
+/* Responsive menu */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #a47551;
+        position: absolute;
+        top: 50px;
+        right: 0;
+        padding: 15px;
+        border-radius: 8px;
+    }
+    .nav-links.active { display: flex; }
+    .hamburger { display: block; font-size: 24px; cursor: pointer; }
+}
+
+
+
+/* Theme toggle */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: #c5a880;
+    color: #fff;
+    font-size: 18px;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+.theme-toggle:hover {
+    background: #a47551;
+    transform: scale(1.1);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fdfcf7; /* krem lembut */
+  margin: 0;
+  padding: 0;
+}
+/* akun */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fdfcf7; /* krem lembut */
+  margin: 0;
+  padding: 0;
+}
+
+.account-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.account-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 600px;
+  overflow: hidden;
+}
+
+.account-header {
+  background: #c8b48a; /* coklat muda earthy */
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.account-content {
+  padding: 20px;
+}
+
+.account-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.account-table th {
+  text-align: left;
+  background: #f4efe6;
+  color: #4b3d2a;
+  padding: 10px;
+  width: 35%;
+}
+
+.account-table td {
+  padding: 10px;
+  color: #333;
+}
+
+.profile-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #7c8c5b;
+}
+
+.account-footer {
+  text-align: center;
+  padding: 15px;
+  background: #f4efe6;
+}
+
+.back-btn {
+  display: inline-block;
+  padding: 8px 8px;
+  background: #7c8c5b;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #5e6e46;
+}
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.form-card label {
+  font-weight: bold;
+  color: #3c3c3c;
+}
+
+.form-card input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.form-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+/* Base button */
+.btn {
+  display: inline-block;
+  padding: 8px 20px;   /* samain ukuran */
+  font-size: 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  color: white;
+}
+
+/* Variasi */
+.btn.save {
+  background-color: #6a994e; /* hijau bumi */
+}
+
+.btn.back {
+  background-color: #bc6c25; /* coklat bumi */
+}
+
+

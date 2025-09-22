@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Berhasil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>✅ Upload Berhasil!</h2>
+        <p>File <strong>{{ filename }}</strong> sudah disimpan.</p>
+        <p>🔗 Link download: <a href="{{ link }}">{{ link }}</a></p>
+        <a href="{{ url_for('list_files') }}" class="btn">📂 Lihat Daftar File</a>
+        <a href="{{ url_for('index') }}" class="btn">⬅️ Upload Lagi</a>
+    </div>
+</body>
+</html>

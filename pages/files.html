@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar File</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navbar (sesuaikan kalau perlu) -->
+    <nav class="navbar">
+        <img src="{{ url_for('static', filename='images/folder.png') }}" alt="Logo" 
+     style="height: 40px; margin-right: 10px;">
+        <div class="nav-brand">📄 Daftar File</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h2></h2>
+
+        <div class="table-wrapper">
+            <table class="file-table">
+                <thead>
+                    <tr>
+                        <th>Nama File</th>
+                        <th>Kedaluwarsa</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if files %}
+                        {% for file in files %}
+                        <tr>
+                            <td style="text-align:left;">{{ file.filename }}</td>
+                            <td>{{ file.expire_display }}</td>
+                            <td class="aksi">
+                                {% if file.expired %}
+                                    <span class="btn" style="background:#9e9e9e; cursor:not-allowed;">⏳ Expired</span>
+                                {% else %}
+                                    <a href="{{ url_for('download_file', token=file.token) }}" class="btn download">⬇️ Download</a>
+
+                                    <form action="{{ url_for('send_link') }}" method="POST" style="display:inline-block; margin-left:5px;">
+                                    <input type="hidden" name="token" value="{{ file.token }}">
+                                    <input type="email" name="email" placeholder="Email teman" required style="padding:3px; font-size:12px;">
+                                    <button type="submit" class="btn"> Kirim</button>
+                                </form>
+
+                                    </form>
+                                {% endif %}
+                                <a href="{{ url_for('delete_file', token=file.token) }}" class="btn danger"
+                                   onclick="return confirm('Yakin ingin menghapus file ini?')"> Hapus</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="3" class="empty">Belum ada file yang diupload 🌸</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="{{ url_for('index') }}" class="btn back">⬅️ Kembali ke Upload</a>
+    </div>
+</body>
+</html>
